@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pramaan – AI Deepfake Detector</title>
+  <meta name="description"
+    content="ProPro uses Reality Defender's advanced AI to detect deepfakes and manipulated media in seconds." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ── Animated background particles ── -->
+  <div class="bg-particles" id="bgParticles"></div>
+
+  <!-- ── Navbar ── -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <span class="logo-shield">🛡️</span>
+        <span class="logo-text">Pramaan<span class="logo-accent"></span></span>
+      </div>
+      <div class="nav-badge">Powered by Pramaan</div>
+    </div>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-chip">
+        <span class="chip-dot"></span>
+        AI-Powered Deepfake Detection
+      </div>
+      <h1 class="hero-title">
+        Unmask the <span class="gradient-text">Fake</span><br />
+        in Any Media
+      </h1>
+      <p class="hero-sub">
+        Upload images, videos, audio, or text. Our AI engine analyses every pixel and waveform
+        to tell you if it's real — in seconds.
+      </p>
+    </div>
+    <div class="hero-glow"></div>
+  </header>
+
+  <!-- ── Main detector card ── -->
+  <main class="main-container">
+
+    <section class="detector-card" id="detectorCard">
+
+      <!-- Upload Zone -->
+      <div class="upload-zone" id="uploadZone">
+        <input type="file" id="fileInput" hidden
+          accept=".jpg,.jpeg,.png,.gif,.webp,.mp4,.mov,.flac,.wav,.mp3,.m4a,.aac,.alac,.ogg,.txt" />
+
+        <div class="upload-icon-wrap">
+          <div class="upload-circle">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="upload-text">
+          <p class="upload-primary">Drag &amp; drop your file here</p>
+          <p class="upload-secondary">or <button class="upload-browse" id="browseBtn">browse files</button></p>
+        </div>
+
+        <div class="upload-types">
+          <span class="type-tag img-tag">🖼 Image</span>
+          <span class="type-tag vid-tag">🎬 Video</span>
+          <span class="type-tag aud-tag">🎵 Audio</span>
+          <span class="type-tag txt-tag">📄 Text</span>
+        </div>
+
+        <p class="upload-limit">Max: 250 MB video · 50 MB image · 20 MB audio · 5 MB text</p>
+      </div>
+
+      <!-- File preview strip (shown after selection) -->
+      <div class="file-preview hidden" id="filePreview">
+        <div class="file-info">
+          <div class="file-icon" id="fileIcon">📁</div>
+          <div class="file-meta">
+            <p class="file-name" id="fileName">—</p>
+            <p class="file-size" id="fileSize">—</p>
+          </div>
+          <button class="file-clear" id="clearBtn" title="Remove file">✕</button>
+        </div>
+        <button class="analyse-btn" id="analyseBtn">
+          <span class="analyse-btn-text">Analyse Now</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ── Progress / Status Card ── -->
+    <section class="status-card hidden" id="statusCard">
+      <div class="status-header">
+        <div class="status-spinner" id="statusSpinner"></div>
+        <p class="status-label" id="statusLabel">Uploading…</p>
+      </div>
+      <div class="progress-track">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <p class="status-sub" id="statusSub">Analysing..</p>
+    </section>
+
+    <!-- ── Result Card ── -->
+    <section class="result-card hidden" id="resultCard">
+
+      <div class="verdict-wrap" id="verdictWrap">
+        <div class="verdict-icon" id="verdictIcon">🔍</div>
+        <div class="verdict-text">
+          <h2 class="verdict-label" id="verdictLabel">Analysing…</h2>
+          <p class="verdict-score" id="verdictScore"></p>
+        </div>
+      </div>
+
+      <div class="score-meter-wrap">
+        <div class="score-labels">
+          <span>Authentic</span>
+          <span>Manipulated</span>
+        </div>
+        <div class="score-track">
+          <div class="score-fill" id="scoreFill"></div>
+          <div class="score-thumb" id="scoreThumb"></div>
+        </div>
+        <div class="score-pct" id="scorePct">—</div>
+      </div>
+
+      <!-- Model breakdown table -->
+      <div class="models-section">
+        <h3 class="models-title">Model Breakdown</h3>
+        <div class="models-grid" id="modelsGrid">
+          <!-- populated by JS -->
+        </div>
+      </div>
+
+      <!-- Re-analyse button -->
+      <button class="reanalyse-btn" id="reanalyseBtn">
+        ↩ Analyse Another File
+      </button>
+
+    </section>
+
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer class="footer">
+    <p>ProPro &copy; 2026 &nbsp;·&nbsp; Deepfake Detection powered by <strong>Pramaan</strong></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

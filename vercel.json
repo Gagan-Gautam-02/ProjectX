@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "app.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "app.py"
+    }
+  ],
+  "env": {
+    "REALITY_DEFENDER_API_KEY": "rd_1422e0106172c4b0_b8ffefdb46634d4ff3c80d49e5072293",
+    "FLASK_SECRET_KEY": "propro_secret_2026"
+  }
+}

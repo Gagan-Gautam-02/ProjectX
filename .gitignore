@@ -1,0 +1,15 @@
+.env
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+venv/
+env/
+.venv/
+.env/
+node_modules/
+.next/
+out/
+build/
+dist/
+.DS_Store
